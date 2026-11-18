@@ -1,5 +1,11 @@
 export type ProjectLinkLabel = 'Paper' | 'Project' | 'Code' | 'Code (coming soon)' | 'Video' | 'Dataset';
 
+export const venueNames = {
+	CoRL: 'Conference on Robot Learning',
+	'RA-L': 'IEEE Robotics and Automation Letters',
+	CVPR: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition',
+} as const;
+
 export interface ProjectAuthor {
 	name: string;
 	isSiteOwner?: boolean;
@@ -30,7 +36,7 @@ export interface Project {
 	description: string;
 	media: ProjectMedia;
 	authors: ProjectAuthor[];
-	venue?: string;
+	venue?: keyof typeof venueNames;
 	year?: string;
 	publicationStatus?: string;
 	awards?: string[];
@@ -113,7 +119,7 @@ export const projects: Project[] = [
 		title:
 			'Computational Design of Customized Tendon-Driven Origami End-Effectors for Enveloping Grasp',
 		description:
-			'An end-to-end framework uses reinforcement learning to design object-specific origami grippers from target meshes, translating optimized geometries into manufacturable crease patterns and single-motor tendon-driven hardware for reliable, high-load enveloping grasps.',
+			'An RL-based computational design framework transforms target-object meshes into customized origami grippers, combining optimized enveloping geometries, manufacturable crease patterns, and compact single-motor tendon actuation.',
 		media: {
 			type: 'video',
 			src: `${assetBase}videos/publications/origami-gripper.mp4`,
@@ -129,9 +135,10 @@ export const projects: Project[] = [
 			{ name: 'Shuguang Li' },
 		],
 		venue: 'RA-L',
-		year: '2026',
-		publicationStatus: 'Under review',
-		links: [{ label: 'Paper' }],
+		links: [
+			{ label: 'Paper', href: `${assetBase}papers/origami-end-effectors.pdf` },
+			{ label: 'Video', href: `${assetBase}videos/publications/origami-end-effectors-full.mp4` },
+		],
 		featured: true,
 		placeholder: false,
 	},

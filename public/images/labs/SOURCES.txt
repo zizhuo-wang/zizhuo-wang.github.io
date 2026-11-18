@@ -4,7 +4,8 @@ THUSI Lab
 Official organization: https://github.com/THUSI-Lab
 Asset: https://avatars.githubusercontent.com/u/265247308?s=200&v=4
 Local: thusi-logo.png (200 x 200)
-Converted the supplied JPEG avatar to PNG without changing its content.
+Refreshed from the official organization's current GitHub avatar (2026-11-18).
+Saved locally as PNG at the original aspect ratio, without cropping or recoloring.
 
 EMBER Center
 Official website: https://ember-lab.eecs.berkeley.edu/

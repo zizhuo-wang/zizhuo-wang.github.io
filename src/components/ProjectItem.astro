@@ -1,12 +1,14 @@
 ---
-import type { Project } from '../data/projects';
+import { venueNames, type Project } from '../data/projects';
 
 interface Props {
 	project: Project;
 }
 
 const { project } = Astro.props;
-const publicationLine = [project.venue, project.year].filter(Boolean).join(' ');
+const venueCitation = project.venue
+	? `${venueNames[project.venue]} (${[project.venue, project.year].filter(Boolean).join(' ')})`
+	: project.year;
 const mediaAspectRatio =
 	project.media.width && project.media.height
 		? project.media.width / project.media.height
@@ -69,18 +71,24 @@ const mediaAspectRatio =
 		</p>
 
 		{
-			(publicationLine || project.publicationStatus || project.awards?.length) && (
-				<div class="publication-labels" aria-label="Publication details">
-					{publicationLine && <span class="venue-label">{publicationLine}</span>}
+			(venueCitation || project.publicationStatus || project.awards?.length) && (
+				<p class="publication-details">
+					{venueCitation && <span class="publication-venue">{venueCitation}</span>}
 					{project.publicationStatus && (
-						<span class="status-label">{project.publicationStatus}</span>
+						<span class="publication-status"> {project.publicationStatus}</span>
 					)}
-					{project.awards?.map((award) => (
-						<span class:list={['award-label', { 'is-spotlight': award.startsWith('Spotlight') }]}>
-							{award}
-						</span>
+					{project.awards?.map((award, index) => (
+						<>
+							{' '}
+							<span class="publication-award">
+								{(venueCitation || project.publicationStatus || index > 0) && (
+									<span class="separator" aria-hidden="true">·&nbsp;</span>
+								)}
+								{award}
+							</span>
+						</>
 					))}
-				</div>
+				</p>
 			)
 		}
 
@@ -222,46 +230,29 @@ const mediaAspectRatio =
 		line-height: 0;
 	}
 
-	.publication-labels {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.28rem 0.4rem;
+	.project-content .publication-details {
 		margin-top: 0.42rem;
+		color: var(--color-text);
+		font-size: 0.85rem;
+		font-weight: 550;
+		line-height: 1.45;
 	}
 
-	.venue-label,
-	.status-label,
-	.award-label {
-		display: inline-flex;
-		align-items: center;
-		min-height: 1.45rem;
-		padding: 0.12rem 0.48rem;
-		border-radius: 0.35rem;
-		font-size: 0.72rem;
-		font-weight: 680;
-		line-height: 1.25;
+	.publication-venue {
+		font-style: italic;
+		font-synthesis: style;
 	}
 
-	.venue-label,
-	.status-label {
-		background: var(--color-accent-soft);
-		color: var(--color-link-hover);
-	}
-
-	.status-label {
-		border: 1px solid #d4e1ec;
-		background: transparent;
-	}
-
-	.award-label {
-		background: var(--color-award-soft);
+	.publication-award {
+		display: inline-block;
 		color: var(--color-award);
+		font-weight: 650;
 	}
 
-	.award-label.is-spotlight {
-		background: #fff0ee;
-		color: #b4232d;
+	.publication-status,
+	.separator {
+		color: var(--color-text-muted);
+		font-weight: 400;
 	}
 
 	.description {

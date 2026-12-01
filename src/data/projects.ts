@@ -1,6 +1,7 @@
 export type ProjectLinkLabel = 'Paper' | 'Project' | 'Code' | 'Code (coming soon)' | 'Video' | 'Dataset';
 
 export const venueNames = {
+	RSS: 'Robotics: Science and Systems',
 	CoRL: 'Conference on Robot Learning',
 	'RA-L': 'IEEE Robotics and Automation Letters',
 	CVPR: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition',
@@ -34,8 +35,9 @@ export interface Project {
 	id: string;
 	title: string;
 	description: string;
-	media: ProjectMedia;
+	media?: ProjectMedia;
 	authors: ProjectAuthor[];
+	additionalAuthors?: boolean;
 	venue?: keyof typeof venueNames;
 	year?: string;
 	publicationStatus?: string;
@@ -48,6 +50,24 @@ export interface Project {
 const assetBase = import.meta.env.BASE_URL;
 
 export const projects: Project[] = [
+	{
+		id: 'l2',
+		title: 'L²: Let Agentic Robots Learn to Learn',
+		description:
+			'In L², agents learn manipulation tasks through autonomous play in simulation. The framework distills their learning strategies and tactics into a Meta Library that new agents use to guide exploration and adaptation in unfamiliar settings.',
+		authors: [
+			{ name: 'Zizhuo Wang', isSiteOwner: true, equalContribution: true },
+			{ name: 'Jixuan Ying', equalContribution: true },
+			{ name: 'Bo Peng', equalContribution: true },
+		],
+		additionalAuthors: true,
+		venue: 'RSS',
+		year: '2027',
+		publicationStatus: 'Under review',
+		links: [],
+		featured: true,
+		placeholder: false,
+	},
 	{
 		id: 'tactilestep',
 		title:

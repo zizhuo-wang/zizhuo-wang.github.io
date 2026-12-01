@@ -10,13 +10,13 @@ const venueCitation = project.venue
 	? `${venueNames[project.venue]} (${[project.venue, project.year].filter(Boolean).join(' ')})`
 	: project.year;
 const mediaAspectRatio =
-	project.media.width && project.media.height
+	project.media?.width && project.media.height
 		? project.media.width / project.media.height
-		: (project.media.aspectRatio ?? 16 / 9);
+		: (project.media?.aspectRatio ?? 16 / 9);
 ---
 
 <article class="project-item" data-placeholder={project.placeholder ? 'true' : undefined}>
-	<div class="media-frame" style={{ '--media-aspect-ratio': mediaAspectRatio }}>
+	{project.media && <div class="media-frame" style={{ '--media-aspect-ratio': mediaAspectRatio }}>
 		{
 			project.media.type === 'video' && project.media.src ? (
 				<video
@@ -48,7 +48,7 @@ const mediaAspectRatio =
 				</div>
 			)
 		}
-	</div>
+	</div>}
 
 	<div class="project-content">
 		<h3>{project.title}</h3>
@@ -68,6 +68,7 @@ const mediaAspectRatio =
 					</span>
 				))
 			}
+			{project.additionalAuthors && ' et al.'}
 		</p>
 
 		{
@@ -75,7 +76,7 @@ const mediaAspectRatio =
 				<p class="publication-details">
 					{venueCitation && <span class="publication-venue">{venueCitation}</span>}
 					{project.publicationStatus && (
-						<span class="publication-status"> {project.publicationStatus}</span>
+						<span class="publication-status">{venueCitation && ' · '}{project.publicationStatus}</span>
 					)}
 					{project.awards?.map((award, index) => (
 						<>
@@ -94,7 +95,7 @@ const mediaAspectRatio =
 
 		<p class="description">{project.description}</p>
 
-		<div class="item-links" aria-label={`Links for ${project.title}`}>
+		{project.links.length > 0 && <div class="item-links" aria-label={`Links for ${project.title}`}>
 			{
 				project.links.map((link) =>
 					link.href ? (
@@ -108,7 +109,7 @@ const mediaAspectRatio =
 					),
 				)
 			}
-		</div>
+		</div>}
 	</div>
 </article>
 
@@ -196,6 +197,12 @@ const mediaAspectRatio =
 
 	.project-content {
 		padding: 0 0.25rem 0.2rem;
+	}
+
+	.project-content:only-child {
+		grid-column: 1 / -1;
+		max-width: 82ch;
+		padding: 0.4rem;
 	}
 
 	.project-content h3,

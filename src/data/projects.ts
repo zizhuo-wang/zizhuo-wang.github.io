@@ -134,9 +134,9 @@ export const projects: Project[] = [
 			{ name: 'Peiwen Yang' },
 			{ name: 'Shuguang Li' },
 		],
-		venue: 'RA-L',
+		publicationStatus: 'arXiv preprint',
 		links: [
-			{ label: 'Paper', href: `${assetBase}papers/origami-end-effectors.pdf` },
+			{ label: 'Paper', href: 'https://arxiv.org/abs/2611.37275' },
 			{ label: 'Video', href: `${assetBase}videos/publications/origami-end-effectors-full.mp4` },
 		],
 		featured: true,

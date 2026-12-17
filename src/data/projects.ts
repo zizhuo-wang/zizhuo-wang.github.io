@@ -65,7 +65,7 @@ export const projects: Project[] = [
 		year: '2027',
 		publicationStatus: 'Under review',
 		links: [],
-		featured: true,
+		featured: false,
 		placeholder: false,
 	},
 	{

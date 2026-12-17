@@ -6,7 +6,8 @@ import { projects } from '../data/projects';
 import { researchExperienceItems } from '../data/researchExperience';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const hasEqualContributors = projects.some((project) =>
+const featuredProjects = projects.filter((project) => project.featured);
+const hasEqualContributors = featuredProjects.some((project) =>
 	project.authors.some((author) => author.equalContribution),
 );
 ---
@@ -26,7 +27,7 @@ const hasEqualContributors = projects.some((project) =>
 			</header>
 
 			<div class="academic-list">
-				{projects.map((project) => <ProjectItem project={project} />)}
+				{featuredProjects.map((project) => <ProjectItem project={project} />)}
 			</div>
 		</div>
 	</section>

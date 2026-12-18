@@ -54,18 +54,19 @@ export const projects: Project[] = [
 		id: 'l2',
 		title: 'L²: Let Agentic Robots Learn to Learn',
 		description:
-			'In L², agents learn manipulation tasks through autonomous play in simulation. The framework distills their learning strategies and tactics into a Meta Library that new agents use to guide exploration and adaptation in unfamiliar settings.',
+			'L² transfers learning strategies from simulation to real robots, not task-specific solutions. Using strategies distilled from autonomous play, robots discovered how to solve all 13 unseen real-world manipulation tasks through direct interaction, averaging 1.2 retries to first success.',
 		authors: [
 			{ name: 'Zizhuo Wang', isSiteOwner: true, equalContribution: true },
 			{ name: 'Jixuan Ying', equalContribution: true },
 			{ name: 'Bo Peng', equalContribution: true },
 		],
 		additionalAuthors: true,
-		venue: 'RSS',
-		year: '2027',
 		publicationStatus: 'Under review',
-		links: [],
-		featured: false,
+		links: [
+			{ label: 'Paper', href: 'https://robolearn2learn.github.io/assets/paper/RSS_RoboL2L.pdf' },
+			{ label: 'Project', href: 'https://robolearn2learn.github.io/' },
+		],
+		featured: true,
 		placeholder: false,
 	},
 	{

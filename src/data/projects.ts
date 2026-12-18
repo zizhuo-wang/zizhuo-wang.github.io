@@ -54,7 +54,7 @@ export const projects: Project[] = [
 		id: 'l2',
 		title: 'L²: Let Agentic Robots Learn to Learn',
 		description:
-			'L² transfers learning strategies from simulation to real robots, not task-specific solutions. Using strategies distilled from autonomous play, robots discovered how to solve all 13 unseen real-world manipulation tasks through direct interaction, averaging 1.2 retries to first success.',
+			'L² distills learning strategies from autonomous play in simulation so robots can discover their own solutions to unfamiliar tasks through real-world interaction.',
 		authors: [
 			{ name: 'Zizhuo Wang', isSiteOwner: true, equalContribution: true },
 			{ name: 'Jixuan Ying', equalContribution: true },
@@ -66,6 +66,27 @@ export const projects: Project[] = [
 			{ label: 'Paper', href: 'https://robolearn2learn.github.io/assets/paper/RSS_RoboL2L.pdf' },
 			{ label: 'Project', href: 'https://robolearn2learn.github.io/' },
 		],
+		featured: true,
+		placeholder: false,
+	},
+	{
+		id: 'duo',
+		title: 'DUO: Doubling Dexterity with Double the DoFs',
+		description:
+			'DUO combines fingertip shear and force sensing in a two-finger gripper, enabling robots to learn in-hand object rotation from human demonstrations.',
+		authors: [
+			{ name: 'Hunter Tsai', equalContribution: true },
+			{ name: 'Henry Tsai', equalContribution: true },
+			{ name: 'Zizhuo Wang', isSiteOwner: true, equalContribution: true },
+			{ name: 'Raj Saravanan', equalContribution: true },
+			{ name: 'Zi Wang' },
+			{ name: 'Evan Grover' },
+			{ name: 'Neha Dinesh' },
+			{ name: 'S. Shankar Sastry' },
+			{ name: 'Haoru Xue' },
+		],
+		publicationStatus: 'Under review',
+		links: [],
 		featured: true,
 		placeholder: false,
 	},

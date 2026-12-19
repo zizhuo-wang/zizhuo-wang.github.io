@@ -61,7 +61,6 @@ export const projects: Project[] = [
 			{ name: 'Bo Peng', equalContribution: true },
 		],
 		additionalAuthors: true,
-		publicationStatus: 'Under review',
 		links: [
 			{ label: 'Paper', href: 'https://robolearn2learn.github.io/assets/paper/RSS_RoboL2L.pdf' },
 			{ label: 'Project', href: 'https://robolearn2learn.github.io/' },

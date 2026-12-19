@@ -55,6 +55,14 @@ export const projects: Project[] = [
 		title: 'L²: Let Agentic Robots Learn to Learn',
 		description:
 			'L² distills learning strategies from autonomous play in simulation so robots can discover their own solutions to unfamiliar tasks through real-world interaction.',
+		media: {
+			type: 'video',
+			src: `${assetBase}videos/publications/l2-hero.mp4`,
+			poster: `${assetBase}images/publications/l2-poster.webp`,
+			width: 1920,
+			height: 1080,
+			alt: 'L² — Let Agentic Robots Learn to Learn: real-robot manipulation clips resolving into the L² title',
+		},
 		authors: [
 			{ name: 'Zizhuo Wang', isSiteOwner: true, equalContribution: true },
 			{ name: 'Jixuan Ying', equalContribution: true },

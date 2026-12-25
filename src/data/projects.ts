@@ -190,6 +190,37 @@ export const projects: Project[] = [
 		placeholder: false,
 	},
 	{
+		id: 'embodiedperf',
+		title:
+			'From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf',
+		description:
+			'EmbodiedPerf measures task time and energy use, revealing how robot motion can limit the gains from faster inference. Policy Backbone reduces control delays by prioritizing control updates over policy inference on a shared GPU.',
+		media: {
+			type: 'image',
+			src: `${assetBase}images/publications/embodiedperf-timeline.svg`,
+			width: 1200,
+			height: 675,
+			alt: 'EmbodiedPerf timeline of policy calls, actions, control updates and power use. On RoboTwin with an H100, TurboVLA runs inference 26× faster than DM0.5 but finishes tasks only 2% sooner.',
+			fit: 'contain',
+		},
+		authors: [
+			{ name: 'Yichong Zhang', equalContribution: true },
+			{ name: 'Jiayi Qian', equalContribution: true },
+			{ name: 'Yanxiang Zhu' },
+			{ name: 'Zizhuo Wang', isSiteOwner: true },
+			{ name: 'Jason Jabbour' },
+			{ name: 'Zishen Wan' },
+		],
+		publicationStatus: 'arXiv preprint',
+		links: [
+			{ label: 'Paper', href: 'https://arxiv.org/abs/2612.40954' },
+			{ label: 'Project', href: 'https://wan-research-group.github.io/EmbodiedPerf/' },
+			{ label: 'Code', href: 'https://github.com/wan-research-group/EmbodiedPerf' },
+		],
+		featured: true,
+		placeholder: false,
+	},
+	{
 		id: 'simrecon',
 		title: 'SimRecon: SimReady Compositional Scene Reconstruction from Real Videos',
 		description:

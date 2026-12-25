@@ -81,6 +81,15 @@ export const projects: Project[] = [
 		title: 'DUO: Doubling Dexterity with Double the DoFs',
 		description:
 			'DUO combines fingertip shear and force sensing in a two-finger gripper, enabling robots to learn in-hand object rotation from human demonstrations.',
+		media: {
+			type: 'video',
+			src: `${assetBase}videos/publications/duo-hero.mp4`,
+			poster: `${assetBase}images/publications/duo-poster.webp`,
+			width: 960,
+			height: 720,
+			alt: 'DUO gripper design, human demonstrations of separating a sheet of paper, plugging in an Ethernet cable and twisting a bottle cap, then a robot loosening the cap.',
+			fit: 'contain',
+		},
 		authors: [
 			{ name: 'Hunter Tsai', equalContribution: true },
 			{ name: 'Henry Tsai', equalContribution: true },

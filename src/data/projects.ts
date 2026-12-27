@@ -10,6 +10,7 @@ export const venueNames = {
 export interface ProjectAuthor {
 	name: string;
 	isSiteOwner?: boolean;
+	isTeam?: boolean;
 	equalContribution?: boolean;
 }
 
@@ -20,6 +21,7 @@ export interface ProjectLink {
 
 export interface ProjectMedia {
 	type: 'image' | 'video' | 'placeholder';
+	hidden?: boolean;
 	src?: string;
 	poster?: string;
 	alt: string;
@@ -77,12 +79,37 @@ export const projects: Project[] = [
 		placeholder: false,
 	},
 	{
+		id: 'litchi',
+		title: 'Litchi: A Multiscale Agentic Simulator for Physical AI',
+		description:
+			'Litchi matches simulation fidelity to the spatial scale and decision frequency of each task, from navigating a city to peeling a lychee. Coding agents turn real-world measurements and human feedback into reusable physics models.',
+		media: {
+			type: 'video',
+			src: `${assetBase}videos/publications/litchi-hero.mp4`,
+			poster: `${assetBase}images/publications/litchi-poster.webp`,
+			width: 1280,
+			height: 720,
+			alt: 'Simulated robots peel a lychee, scoop ice cream, hang a towel and lift a box together in LitchiCore.',
+			fit: 'contain',
+		},
+		authors: [{ name: 'Litchi AI Team', isTeam: true }],
+		publicationStatus: 'arXiv preprint',
+		links: [
+			{ label: 'Paper', href: 'https://www.litchibot.com/blogs/litchiworld.pdf' },
+			{ label: 'Project', href: 'https://www.litchibot.com/world' },
+			{ label: 'Code', href: 'https://github.com/Litchi-AI/LitchiCore' },
+		],
+		featured: true,
+		placeholder: false,
+	},
+	{
 		id: 'duo',
 		title: 'DUO: Doubling Dexterity with Double the DoFs',
 		description:
 			'DUO combines fingertip shear and force sensing in a two-finger gripper, enabling robots to learn in-hand object rotation from human demonstrations.',
 		media: {
 			type: 'video',
+			hidden: true,
 			src: `${assetBase}videos/publications/duo-hero.mp4`,
 			poster: `${assetBase}images/publications/duo-poster.webp`,
 			width: 960,
@@ -103,7 +130,7 @@ export const projects: Project[] = [
 		],
 		publicationStatus: 'Under review',
 		links: [],
-		featured: false,
+		featured: true,
 		placeholder: false,
 	},
 	{

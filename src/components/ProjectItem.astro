@@ -16,7 +16,7 @@ const mediaAspectRatio =
 ---
 
 <article class="project-item" data-placeholder={project.placeholder ? 'true' : undefined}>
-	{project.media && <div class="media-frame" style={{ '--media-aspect-ratio': mediaAspectRatio }}>
+	{project.media && !project.media.hidden && <div class="media-frame" style={{ '--media-aspect-ratio': mediaAspectRatio }}>
 		{
 			project.media.type === 'video' && project.media.src ? (
 				<video
@@ -57,7 +57,9 @@ const mediaAspectRatio =
 			{
 				project.authors.map((author, index) => (
 					<span>
-						<span class:list={['author-name', { 'site-author': author.isSiteOwner }]}>{author.name}</span>
+						<span class:list={['author-name', { 'site-author': author.isSiteOwner, 'team-author': author.isTeam }]}>
+							{author.name}
+						</span>
 						{author.equalContribution && (
 							<sup class="equal-contribution-marker">
 								<span aria-hidden="true">*</span>
@@ -227,8 +229,12 @@ const mediaAspectRatio =
 		white-space: nowrap;
 	}
 
-	.site-author {
+	.site-author,
+	.team-author {
 		font-weight: 720;
+	}
+
+	.site-author {
 		text-decoration-line: underline;
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.16em;

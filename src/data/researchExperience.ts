@@ -43,7 +43,7 @@ export const researchExperienceItems: ResearchExperienceItem[] = [
 		labUrl: 'https://ember-lab.eecs.berkeley.edu/',
 		researchTopic: 'Robot Manipulation',
 		startDate: '2026-07',
-		endDate: '2026-10',
+		endDate: '2026-12',
 		logoPath: 'images/labs/ember-logo.png',
 		logoAlt: 'EMBER Center logo',
 		logoWidth: 384,

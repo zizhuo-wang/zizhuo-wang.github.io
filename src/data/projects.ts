@@ -103,7 +103,7 @@ export const projects: Project[] = [
 		],
 		publicationStatus: 'Under review',
 		links: [],
-		featured: true,
+		featured: false,
 		placeholder: false,
 	},
 	{
